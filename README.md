@@ -26,13 +26,19 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 4. In RTSS: **Setup → Plugins**, turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
 5. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution. Close the editor, the overlay is used from then on.
 
-### Setting for the 1% low
+### Settings for the 1% low
 
-In RTSS, **Setup → General**, turn on **Enable benchmark mode** (at the bottom, *Compatibility properties*) and restart the game. Without it the 1% low stays empty.
+In RTSS, **Setup → General**, so the 1% low behaves similar to SteamOS:
 
-The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor.
+| Setting | Value | Why |
+|---|---|---|
+| **Enable benchmark mode** (*Compatibility properties*) | **on** | Without it the 1% low stays empty |
+| **Percentile calculation mode** | **percentile** | Calculated the same way as MangoHud on SteamOS |
+| **Percentile buffer** | **unlimited** (default) | A steady value, like on SteamOS. *Ring* covers only the last 1024 frames (about 17 seconds at 60 FPS) and jumps a lot |
 
-Optional: with **Percentile buffer: ring** (same page) the 1% low follows the last frames instead of everything since the game started, so loading screens at the start do not lower it for good.
+Then restart the game. The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor.
+
+The 1% low counts from the start of the game, so loading screens and menus count too. To start over once the game has loaded, set a key for **Begin recording** in **Setup → Plugins → HotkeyHandler.dll** and press it in the game. (MangoHud on SteamOS uses the last 10,000 frames, so there loading screens drop out by themselves after a few minutes.)
 
 ## Notes
 
