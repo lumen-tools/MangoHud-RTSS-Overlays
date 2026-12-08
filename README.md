@@ -23,12 +23,12 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 1. Download `MangoHud-RTSS-Overlays.zip` from [Releases](../../releases) and extract it.
 2. Install the font: right-click `font\Unispace Bd.otf` → **Install**.
 3. Copy the `.ovl` files from `overlays` to `Documents\RTSS Overlays` (create the folder if it does not exist).
-4. In RTSS, **Setup → General**:
-   - **Enable benchmark mode** (at the bottom, *Compatibility properties*): **on**. Without it the 1% low stays empty.
-   - **Percentile buffer**: **ring**. The 1% low then follows the last frames, like on SteamOS, instead of counting everything since the game started.
-   - **Percentile calculation mode**: **percentile**. Calculated the same way as on SteamOS, so a single stutter no longer pulls the 1% low far down.
+4. In RTSS, open **Setup → General** and change three settings:
+   - **Enable benchmark mode** (at the bottom, under *Compatibility properties*): turn it **on**. Without it the 1% low stays empty.
+   - **Percentile buffer**: set it to **ring**. The 1% low then follows the last frames, like on SteamOS, instead of counting everything since the game started.
+   - **Percentile calculation mode**: set it to **linear**. The 1% low is then calculated the same way as on SteamOS, so a single stutter no longer pulls it far down.
 
-   To go back to RTSS's defaults later: **Enable benchmark mode** off, **Percentile buffer** **unlimited**, **Percentile calculation mode** **integral**.
+   These are not RTSS's default settings. To go back to the defaults later, turn **Enable benchmark mode** off, set **Percentile buffer** to **unlimited** and set **Percentile calculation mode** to **integral**.
 5. In RTSS, **Setup → Plugins**: turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
 6. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution, then close the editor.
 7. Restart the game.
