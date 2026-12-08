@@ -26,8 +26,9 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 4. In RTSS, **Setup → General**:
    - **Enable benchmark mode** (at the bottom, *Compatibility properties*): **on**. Without it the 1% low stays empty.
    - **Percentile buffer**: **ring**. The 1% low then follows the last frames, like on SteamOS, instead of counting everything since the game started.
+   - **Percentile calculation mode**: **percentile**. Calculated the same way as on SteamOS, so a single stutter no longer pulls the 1% low far down.
 
-   To go back to RTSS's defaults later: **Enable benchmark mode** off, **Percentile buffer** **unlimited**.
+   To go back to RTSS's defaults later: **Enable benchmark mode** off, **Percentile buffer** **unlimited**, **Percentile calculation mode** **integral**.
 5. In RTSS, **Setup → Plugins**: turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
 6. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution, then close the editor.
 7. Restart the game.
