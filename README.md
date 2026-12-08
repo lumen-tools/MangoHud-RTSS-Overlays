@@ -28,12 +28,13 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 
 ### Settings for the 1% low
 
-In RTSS, **Setup → General**:
+RTSS only calculates the 1% low while its frame statistics run. In RTSS, **Setup → General**:
 
-- **Percentile calculation mode: integral**: the 1% low is the average frame rate of the slowest 1% of frames.
-- **Percentile buffer: ring**: the value follows the last frames, instead of everything since the game started.
+1. **Enable benchmark mode** (at the bottom, *Compatibility properties*): **on**. Without it the 1% low stays empty.
+2. **Percentile calculation mode: integral**: the 1% low is the average frame rate of the slowest 1% of frames.
+3. **Percentile buffer: ring**: the value follows the last frames, instead of everything since the game started.
 
-The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It is calculated while a game runs; right after the start it shows 0 for a moment.
+Then restart the game. The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It is only calculated while a game runs, so it stays empty in the Overlay editor; right after the start of a game it shows 0 for a moment.
 
 ## Notes
 
