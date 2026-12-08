@@ -28,17 +28,18 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 
 ### Settings for the 1% low
 
-In RTSS, **Setup → General**, so the 1% low behaves similar to SteamOS:
+In RTSS, **Setup → General**, so the values behave as close to SteamOS as RTSS allows:
 
-| Setting | Value | Why |
+| Setting | Value | Like SteamOS |
 |---|---|---|
-| **Enable benchmark mode** (*Compatibility properties*) | **on** | Without it the 1% low stays empty |
-| **Percentile calculation mode** | **percentile** | Calculated the same way as MangoHud on SteamOS |
-| **Percentile buffer** | **unlimited** (default) | A steady value, like on SteamOS. *Ring* covers only the last 1024 frames (about 17 seconds at 60 FPS) and jumps a lot |
+| **Enable benchmark mode** (*Compatibility properties*) | **on** | Needed, without it the 1% low stays empty |
+| **Framerate averaging interval** | **500** ms | MangoHud averages the frame rate over 500 ms |
+| **Percentile calculation mode** | **percentile** | Calculated the same way as MangoHud |
+| **Percentile buffer** | **ring** | A window that moves with the game, like on SteamOS |
 
 Then restart the game. The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor.
 
-The 1% low counts from the start of the game, so loading screens and menus count too. To start over once the game has loaded, set a key for **Begin recording** in **Setup → Plugins → HotkeyHandler.dll** and press it in the game. (MangoHud on SteamOS uses the last 10,000 frames, so there loading screens drop out by themselves after a few minutes.)
+One difference remains: RTSS's ring holds the last 1024 frames, MangoHud on SteamOS the last 10,000. RTSS does not allow more, so its 1% low reacts faster and varies a little more.
 
 ## Notes
 
