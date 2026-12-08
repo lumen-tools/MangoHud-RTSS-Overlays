@@ -23,23 +23,14 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 1. Download `MangoHud-RTSS-Overlays.zip` from [Releases](../../releases) and extract it.
 2. Install the font: right-click `font\Unispace Bd.otf` → **Install**.
 3. Copy the `.ovl` files from `overlays` to `Documents\RTSS Overlays` (create the folder if it does not exist).
-4. In RTSS: **Setup → Plugins**, turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
-5. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution. Close the editor, the overlay is used from then on.
+4. In RTSS, **Setup → General**:
+   - **Enable benchmark mode** (at the bottom, *Compatibility properties*): **on**. Without it the 1% low stays empty.
+   - **Percentile buffer**: **ring**. The 1% low then follows the last frames, like on SteamOS, instead of counting everything since the game started.
+5. In RTSS, **Setup → Plugins**: turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
+6. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution, then close the editor.
+7. Restart the game.
 
-### Settings for the 1% low
-
-In RTSS, **Setup → General**, so the values behave as close to SteamOS as RTSS allows:
-
-| Setting | Value | Like SteamOS |
-|---|---|---|
-| **Enable benchmark mode** (*Compatibility properties*) | **on** | Needed, without it the 1% low stays empty |
-| **Framerate averaging interval** | **500** ms | MangoHud averages the frame rate over 500 ms |
-| **Percentile calculation mode** | **percentile** | Calculated the same way as MangoHud |
-| **Percentile buffer** | **ring** | A window that moves with the game, like on SteamOS |
-
-Then restart the game. The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor.
-
-One difference remains: RTSS's ring holds the last 1024 frames, MangoHud on SteamOS the last 10,000. RTSS does not allow more, so its 1% low reacts faster and varies a little more.
+The 1% low comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor. RTSS's ring holds the last 1024 frames, MangoHud on SteamOS the last 10,000, so in RTSS the value reacts a little faster.
 
 ## Notes
 
