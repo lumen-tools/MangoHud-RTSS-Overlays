@@ -44,7 +44,7 @@ The 1% low comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed
 ## Related
 
 - [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows): the same look as a stand-alone program for Windows, without RTSS.
-- [MangoHud 1% Low](https://github.com/lumen-tools/Decky-MangoHud-1-Percent-Low): Decky plugin that adds the 1% low to the performance overlay on SteamOS.
+- [MangoHud 1% Low](https://github.com/lumen-tools/MangoHud-1-Percent-Low): Decky plugin that adds the 1% low to the performance overlay on SteamOS.
 
 ## Credits
 
