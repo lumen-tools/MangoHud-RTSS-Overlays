@@ -1,0 +1,105 @@
+[Master]
+Implementation=2
+FontFace=Unispace
+FontHeight=-27
+FontWeight=700
+ZoomRatio=1
+[Settings]
+Name=MangoHud Level 1 (1440p)
+RefreshPeriod=500
+LockUserSettings=1
+EmbeddedImage=
+PingAddr=
+[General]
+Sources=5
+Tables=0
+Layers=5
+[Source0]
+Name=Digits
+Units=
+Format=%.0f
+Formula=validate("Framerate") ? (("Framerate" < 9.5) ? 1 : (("Framerate" < 99.5) ? 2 : (("Framerate" < 999.5) ? 3 : 4))) : 1
+Provider=HAL
+ID=Stub
+[Source1]
+Name=Digits1
+Units=
+Format=%.0f
+Formula=Digits == 1
+Provider=HAL
+ID=Stub
+[Source2]
+Name=Digits2
+Units=
+Format=%.0f
+Formula=Digits == 2
+Provider=HAL
+ID=Stub
+[Source3]
+Name=Digits3
+Units=
+Format=%.0f
+Formula=Digits == 3
+Provider=HAL
+ID=Stub
+[Source4]
+Name=Digits4
+Units=
+Format=%.0f
+Formula=Digits == 4
+Provider=HAL
+ID=Stub
+[Layer0]
+Name=Background 1 digit
+Text=
+PositionX=0
+PositionY=0
+ExtentX=28
+ExtentY=38
+ExtentOrigin=0
+FixedAlignment=1
+BgndColor=80020202
+VisibilitySource=Digits1
+[Layer1]
+Name=Background 2 digit
+Text=
+PositionX=0
+PositionY=0
+ExtentX=45
+ExtentY=38
+ExtentOrigin=0
+FixedAlignment=1
+BgndColor=80020202
+VisibilitySource=Digits2
+[Layer2]
+Name=Background 3 digit
+Text=
+PositionX=0
+PositionY=0
+ExtentX=61
+ExtentY=38
+ExtentOrigin=0
+FixedAlignment=1
+BgndColor=80020202
+VisibilitySource=Digits3
+[Layer3]
+Name=Background 4 digit
+Text=
+PositionX=0
+PositionY=0
+ExtentX=77
+ExtentY=38
+ExtentOrigin=0
+FixedAlignment=1
+BgndColor=80020202
+VisibilitySource=Digits4
+[Layer4]
+Name=FPS
+Text=<FR>
+PositionX=4
+PositionY=1
+ExtentX=68
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=FFFFFF

@@ -1,0 +1,428 @@
+[Master]
+Implementation=2
+FontFace=Unispace
+FontHeight=-44
+FontWeight=700
+ZoomRatio=1
+[Settings]
+Name=MangoHud Level 3 + 1% Low (2400p)
+RefreshPeriod=500
+LockUserSettings=1
+EmbeddedImage=
+PingAddr=
+[General]
+Sources=21
+Tables=0
+Layers=26
+[Source0]
+Name=CPUUsage
+Units=%
+Format=%.0f
+Formula=
+Provider=HAL
+ID=CPU usage
+[Source1]
+Name=CPUPower
+Units=W
+Format=%.1f
+Formula=
+Provider=HAL
+ID=CPU power
+[Source2]
+Name=CPUPower0
+Units=W
+Format=%.0f
+Formula=
+Provider=HAL
+ID=CPU power
+[Source3]
+Name=GPUUsage
+Units=%
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 usage
+[Source4]
+Name=GPUPower
+Units=W
+Format=%.1f
+Formula=
+Provider=HAL
+ID=GPU1 power
+[Source5]
+Name=GPUPower0
+Units=W
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 power
+[Source6]
+Name=CPUBig
+Units=
+Format=%.0f
+Formula=validate(CPUPower) ? (CPUPower >= 99.95) : 0
+Provider=HAL
+ID=Stub
+[Source7]
+Name=GPUBig
+Units=
+Format=%.0f
+Formula=validate(GPUPower) ? (GPUPower >= 99.95) : 0
+Provider=HAL
+ID=Stub
+[Source8]
+Name=RAM
+Units=GiB
+Format=%.1f
+Formula=x/1024
+Provider=HAL
+ID=RAM usage
+[Source9]
+Name=VRAM
+Units=GiB
+Format=%.1f
+Formula=x/1024
+Provider=HAL
+ID=GPU1 memory usage
+[Source10]
+Name=BatLevel
+Units=%
+Format=%.0f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=8
+ReadingName=Charge Level
+[Source11]
+Name=HasBatLevel
+Units=
+Format=%.0f
+Formula=validate(BatLevel)
+Provider=HAL
+ID=Stub
+[Source12]
+Name=CPUTemp
+Units=C
+Format=%.0f
+Formula=
+Provider=HAL
+ID=CPU temperature
+[Source13]
+Name=CPUClock
+Units=MHz
+Format=%.0f
+Formula=
+Provider=HAL
+ID=CPU clock
+[Source14]
+Name=GPUTemp
+Units=C
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 temperature
+[Source15]
+Name=GPUClock
+Units=MHz
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 clock
+[Source16]
+Name=GPUMemClock
+Units=MHz
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 memory clock
+[Source17]
+Name=FtAvg
+Units=ms
+Format=%.1f
+Formula=(validate("Framerate") && ("Framerate" > 0)) ? (1000/"Framerate") : 0
+Provider=HAL
+ID=Stub
+[Source18]
+Name=FtMax
+Units=ms
+Format=%.1f
+Formula=swmax("Frametime",200)
+Provider=HAL
+ID=Stub
+[Source19]
+Name=FtNeg
+Units=ms
+Format=%.1f
+Formula=0-"Frametime"
+Provider=HAL
+ID=Stub
+[Source20]
+Name=FtMin
+Units=ms
+Format=%.1f
+Formula=0-swmax(FtNeg,6)
+Provider=HAL
+ID=Stub
+[Layer0]
+Name=Background
+Text=
+PositionX=0
+PositionY=0
+ExtentX=731
+ExtentY=560
+ExtentOrigin=0
+FixedAlignment=1
+BgndColor=80020202
+[Layer1]
+Name=GPU label
+Text=GPU
+PositionX=4
+PositionY=-2
+ExtentX=83
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=2E9762
+[Layer2]
+Name=GPU usage
+Text=%GPUUsage%%
+PositionX=208
+PositionY=-2
+ExtentX=176
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer3]
+Name=GPU temp
+Text=%GPUTemp%°C
+PositionX=451
+PositionY=-2
+ExtentX=203
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer4]
+Name=CPU label
+Text=CPU
+PositionX=4
+PositionY=94
+ExtentX=83
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=2E97CB
+[Layer5]
+Name=CPU usage
+Text=%CPUUsage%%
+PositionX=208
+PositionY=94
+ExtentX=176
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer6]
+Name=CPU temp
+Text=%CPUTemp%°C
+PositionX=451
+PositionY=94
+ExtentX=203
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer7]
+Name=VRAM label
+Text=VRAM
+PositionX=4
+PositionY=190
+ExtentX=110
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=AD64C1
+[Layer8]
+Name=RAM label
+Text=RAM
+PositionX=4
+PositionY=238
+ExtentX=83
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=C26693
+[Layer9]
+Name=BATT label
+Text=BATT
+PositionX=4
+PositionY=286
+ExtentX=110
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=FF9078
+[Layer10]
+Name=Battery level
+Text=%BatLevel%%
+PositionX=208
+PositionY=286
+ExtentX=176
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+VisibilitySource=HasBatLevel
+[Layer11]
+Name=FPS label
+Text=FPS
+PositionX=4
+PositionY=334
+ExtentX=83
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=EB5B5B
+[Layer12]
+Name=FPS
+Text=<FR>
+PositionX=208
+PositionY=334
+ExtentX=149
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer13]
+Name=1% low label
+Text=1%
+PositionX=4
+PositionY=382
+ExtentX=83
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+TextColor=EB5B5B
+[Layer14]
+Name=1% low
+Text=<S0=55>%Framerate 1% Low%<S0>FPS<S>
+PositionX=208
+PositionY=382
+ExtentX=194
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer15]
+Name=Frametime label
+Text=Frametime
+PositionX=3
+PositionY=456
+ExtentX=135
+ExtentY=-1
+ExtentOrigin=3
+FixedAlignment=1
+Size=55
+TextColor=EB5B5B
+[Layer16]
+Name=Frametime min max
+Text=min: %FtMin%ms, max: %FtMax%ms
+PositionX=282
+PositionY=456
+ExtentX=444
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+Size=55
+TextColor=FFFFFF
+[Layer17]
+Name=Frametime graph
+Text=<G=Frametime,0,0,1,0,50,0>
+PositionX=5
+PositionY=493
+ExtentX=721
+ExtentY=62
+ExtentOrigin=0
+FixedAlignment=1
+TextColor=FF00FF00
+[Layer18]
+Name=GPU clock
+Text=<S0=55>%GPUClock%<S0>MHz<S>
+PositionX=208
+PositionY=46
+ExtentX=194
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer19]
+Name=GPU power
+Text=<S0=55><IF GPUBig>%GPUPower0%<ELSE>%GPUPower%<IF><S0>W<S>
+PositionX=451
+PositionY=46
+ExtentX=164
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer20]
+Name=CPU clock
+Text=<S0=55>%CPUClock%<S0>MHz<S>
+PositionX=208
+PositionY=142
+ExtentX=194
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer21]
+Name=CPU power
+Text=<S0=55><IF CPUBig>%CPUPower0%<ELSE>%CPUPower%<IF><S0>W<S>
+PositionX=451
+PositionY=142
+ExtentX=164
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer22]
+Name=VRAM
+Text=<S0=55>%VRAM%<S0>GiB<S>
+PositionX=208
+PositionY=190
+ExtentX=194
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer23]
+Name=GPU mem clock
+Text=<S0=55>%GPUMemClock%<S0>MHz<S>
+PositionX=451
+PositionY=190
+ExtentX=194
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer24]
+Name=RAM
+Text=<S0=55>%RAM%<S0>GiB<S>
+PositionX=208
+PositionY=238
+ExtentX=194
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+[Layer25]
+Name=Frametime
+Text=<S0=55>%FtAvg%<S0>ms<S>
+PositionX=451
+PositionY=334
+ExtentX=179
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
