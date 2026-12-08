@@ -33,7 +33,7 @@ In RTSS, **Setup → General**:
 - **Percentile calculation mode: integral**: the 1% low is the average frame rate of the slowest 1% of frames.
 - **Percentile buffer: ring**: the value follows the last frames, instead of everything since the game started.
 
-The value is only calculated while a game runs, so it stays empty in the Overlay editor. If it stays empty in a game too, turn on **Enable benchmark mode** (Setup, *Compatibility properties*) and restart the game.
+The value comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It is calculated while a game runs; right after the start it shows 0 for a moment.
 
 ## Notes
 

@@ -306,7 +306,7 @@ FixedAlignment=1
 TextColor=EB5B5B
 [Layer14]
 Name=1% low
-Text=<S0=55>%Framerate 1% Low%<S0>FPS<S>
+Text=<S0=55><FR10L><S0>FPS<S>
 PositionX=208
 PositionY=382
 ExtentX=194

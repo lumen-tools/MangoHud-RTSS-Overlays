@@ -11,11 +11,12 @@ Reads every "MangoHud Level 2 - <resolution>.ovl" and "MangoHud Level 3 -
 - Level 3: a new line "1%" below the frame rate; the frame-time section moves
   down by one line.
 
-The value is RTSS's internal data source "Framerate 1% Low".
+The value is RTSS's own 1% low, the hypertext tag <FR10L>. (The data source
+"%Framerate 1% Low%" cannot be used in text: the "%" in its name ends the macro.)
 """
 import os, re, sys
 
-VALUE_TEXT = "<S0=55>%Framerate 1% Low%<S0>FPS<S>"
+VALUE_TEXT = "<S0=55><FR10L><S0>FPS<S>"
 
 def parse(raw):
     text = raw.decode("latin-1")
