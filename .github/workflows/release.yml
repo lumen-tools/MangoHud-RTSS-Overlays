@@ -1,0 +1,55 @@
+name: Release
+
+# Raising the version in VERSION on main builds MangoHud-RTSS-Overlays.zip and creates the release
+# as a draft. Only the owner sees drafts; they check and publish it themselves. To build a draft
+# again, delete it first (otherwise this workflow skips the build).
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists (delete the draft to build it again)."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            [ -f "release-notes/$VERSION.md" ] || { echo "::error::release-notes/$VERSION.md is missing"; exit 1; }
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the ZIP
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          mkdir -p build/MangoHud-RTSS-Overlays release
+          cp -r README.md LICENSE font overlays build/MangoHud-RTSS-Overlays/
+          cd build && zip -r -X ../release/MangoHud-RTSS-Overlays.zip MangoHud-RTSS-Overlays
+
+      - name: Create the draft release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          gh release create "v$VERSION" release/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Version $VERSION" --notes-file "release-notes/$VERSION.md" --draft
