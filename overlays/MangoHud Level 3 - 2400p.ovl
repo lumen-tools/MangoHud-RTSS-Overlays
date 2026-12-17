@@ -11,7 +11,7 @@ LockUserSettings=1
 EmbeddedImage=
 PingAddr=
 [General]
-Sources=21
+Sources=20
 Tables=0
 Layers=24
 [Source0]
@@ -150,17 +150,10 @@ Formula=swmax("Frametime",200)
 Provider=HAL
 ID=Stub
 [Source19]
-Name=FtNeg
-Units=ms
-Format=%.1f
-Formula=0-"Frametime"
-Provider=HAL
-ID=Stub
-[Source20]
 Name=FtMin
 Units=ms
 Format=%.1f
-Formula=0-swmax(FtNeg,6)
+Formula=swmin("Frametime",200)
 Provider=HAL
 ID=Stub
 [Layer0]
