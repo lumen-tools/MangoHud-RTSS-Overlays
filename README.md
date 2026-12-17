@@ -36,6 +36,8 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 
 The 1% low comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor. RTSS's ring holds the last 1024 frames, MangoHud on SteamOS the last 10,000, so in RTSS the value reacts a little faster.
 
+In Level 3, the frame-time **min** and **max** above the graph come from the last 200 frames, like on SteamOS, where MangoHud uses the same 200 frames for its frame-time graph.
+
 If you limit the frame rate with RTSS in **async** mode, the frame-time graph looks less flat with **frame presentation** than with **frame start**. That is expected: async pacing evens out the frame start, not the presentation. The graph then shows the same kind of timing that MangoHud shows on SteamOS.
 
 ## Notes
