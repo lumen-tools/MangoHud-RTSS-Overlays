@@ -23,13 +23,15 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 1. Download `MangoHud-RTSS-Overlays.zip` from [Releases](../../releases) and extract it.
 2. Install the font: right-click `font\Unispace Bd.otf` → **Install**.
 3. Copy the `.ovl` files from `overlays` to `Documents\RTSS Overlays` (create the folder if it does not exist).
-4. In RTSS, open **Setup → General** and change four settings:
+4. In RTSS, open **Setup → General** and change six settings:
    - **Enable benchmark mode** (at the bottom, under *Compatibility properties*): turn it **on**. Without it the 1% low stays empty.
    - **Percentile buffer**: set it to **ring**. The 1% low then follows the last frames, like on SteamOS, instead of counting everything since the game started.
    - **Percentile calculation mode**: set it to **linear**. The 1% low is then calculated the same way as on SteamOS, so a single stutter no longer pulls it far down.
    - **Frametime calculation point**: set it to **frame presentation**. Frame rate and frame time are then measured when the game hands a finished frame over, like on SteamOS, where MangoHud gets its timings from gamescope, instead of when the game starts a new frame.
+   - **Framerate limiting mode**: set it to **front edge sync**. A frame limit then evens out when frames are presented, as the frame limit on SteamOS does, so the frame-time graph stays flat.
+   - **Enable passive waiting**: turn it **off**. RTSS then waits for the next frame precisely instead of letting the CPU sleep, so the limit is held more evenly.
 
-   These are not RTSS's default settings. To go back to the defaults later, turn **Enable benchmark mode** off, set **Percentile buffer** to **unlimited**, set **Percentile calculation mode** to **integral** and set **Frametime calculation point** to **frame start**.
+   These are not RTSS's default settings. To go back to the defaults later, turn **Enable benchmark mode** off, set **Percentile buffer** to **unlimited**, set **Percentile calculation mode** to **integral**, set **Frametime calculation point** to **frame start**, set **Framerate limiting mode** to **async** and turn **Enable passive waiting** on.
 5. In RTSS, **Setup → Plugins**: turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
 6. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution, then close the editor.
 7. Restart the game.
@@ -38,7 +40,7 @@ The 1% low comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed
 
 In Level 3, the frame-time **min** and **max** above the graph come from the last 200 frames, like on SteamOS, where MangoHud uses the same 200 frames for its frame-time graph.
 
-If you limit the frame rate with RTSS in **async** mode, the frame-time graph looks less flat with **frame presentation** than with **frame start**. That is expected: async pacing evens out the frame start, not the presentation. The graph then shows the same kind of timing that MangoHud shows on SteamOS.
+If you keep RTSS's frame limit in **async** mode instead of **front edge sync**, the frame-time graph looks less flat with **frame presentation** than with **frame start**. That is expected: async pacing evens out the frame start, not the presentation.
 
 ## Notes
 
