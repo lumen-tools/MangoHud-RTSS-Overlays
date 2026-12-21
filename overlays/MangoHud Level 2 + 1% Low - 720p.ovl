@@ -123,7 +123,7 @@ TextColor=EB5B5B
 [Layer2]
 Name=FPS
 Text=<FR>
-PositionX=29
+PositionX=33
 PositionY=1
 ExtentX=32
 ExtentY=-1
@@ -133,7 +133,7 @@ TextColor=FFFFFF
 [Layer3]
 Name=|
 Text=|
-PositionX=63
+PositionX=69
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -144,7 +144,7 @@ TextColor=FFAD64C1
 [Layer4]
 Name=1% low label
 Text=1%
-PositionX=73
+PositionX=81
 PositionY=1
 ExtentX=26
 ExtentY=-1
@@ -154,7 +154,7 @@ TextColor=EB5B5B
 [Layer5]
 Name=1% low
 Text=<S0=55><FR10L><S0>FPS<S>
-PositionX=99
+PositionX=107
 PositionY=1
 ExtentX=46
 ExtentY=-1
@@ -164,7 +164,7 @@ TextColor=FFFFFF
 [Layer6]
 Name=|
 Text=|
-PositionX=147
+PositionX=157
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -175,9 +175,9 @@ TextColor=FFAD64C1
 [Layer7]
 Name=Frametime graph
 Text=<G=Frametime,0,0,1,0,50,0>
-PositionX=157
+PositionX=167
 PositionY=1
-ExtentX=61
+ExtentX=103
 ExtentY=-1
 ExtentOrigin=0
 FixedAlignment=1
@@ -185,7 +185,7 @@ TextColor=FF00FF00
 [Layer8]
 Name=|
 Text=|
-PositionX=221
+PositionX=271
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -196,7 +196,7 @@ TextColor=FFAD64C1
 [Layer9]
 Name=CPU label
 Text=CPU
-PositionX=230
+PositionX=283
 PositionY=1
 ExtentX=26
 ExtentY=-1
@@ -206,7 +206,7 @@ TextColor=2E97CB
 [Layer10]
 Name=CPU usage
 Text=%CPUUsage%%
-PositionX=259
+PositionX=312
 PositionY=1
 ExtentX=41
 ExtentY=-1
@@ -216,7 +216,7 @@ TextColor=FFFFFF
 [Layer11]
 Name=|
 Text=|
-PositionX=302
+PositionX=357
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -227,7 +227,7 @@ TextColor=FFAD64C1
 [Layer12]
 Name=GPU label
 Text=GPU
-PositionX=311
+PositionX=370
 PositionY=1
 ExtentX=26
 ExtentY=-1
@@ -237,7 +237,7 @@ TextColor=2E9762
 [Layer13]
 Name=GPU usage
 Text=%GPUUsage%%
-PositionX=340
+PositionX=399
 PositionY=1
 ExtentX=41
 ExtentY=-1
@@ -247,7 +247,7 @@ TextColor=FFFFFF
 [Layer14]
 Name=|
 Text=|
-PositionX=383
+PositionX=444
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -258,7 +258,7 @@ TextColor=FFAD64C1
 [Layer15]
 Name=RAM label
 Text=RAM
-PositionX=391
+PositionX=456
 PositionY=1
 ExtentX=26
 ExtentY=-1
@@ -268,7 +268,7 @@ TextColor=C26693
 [Layer16]
 Name=|
 Text=|
-PositionX=468
+PositionX=537
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -279,7 +279,7 @@ TextColor=FFAD64C1
 [Layer17]
 Name=VRAM label
 Text=VRAM
-PositionX=477
+PositionX=550
 PositionY=1
 ExtentX=34
 ExtentY=-1
@@ -289,7 +289,7 @@ TextColor=AD64C1
 [Layer18]
 Name=|
 Text=|
-PositionX=561
+PositionX=636
 PositionY=2
 ExtentX=8
 ExtentY=-1
@@ -300,7 +300,7 @@ TextColor=FFAD64C1
 [Layer19]
 Name=BATT label
 Text=BATT
-PositionX=570
+PositionX=649
 PositionY=1
 ExtentX=34
 ExtentY=-1
@@ -310,7 +310,7 @@ TextColor=FF9078
 [Layer20]
 Name=Battery level
 Text=%BatLevel%%
-PositionX=607
+PositionX=686
 PositionY=1
 ExtentX=41
 ExtentY=-1
@@ -321,7 +321,7 @@ VisibilitySource=HasBatLevel
 [Layer21]
 Name=RAM
 Text=<S0=55>%RAM%<S0>GiB<S>
-PositionX=420
+PositionX=487
 PositionY=1
 ExtentX=46
 ExtentY=-1
@@ -331,7 +331,7 @@ TextColor=FFFFFF
 [Layer22]
 Name=VRAM
 Text=<S0=55>%VRAM%<S0>GiB<S>
-PositionX=514
+PositionX=587
 PositionY=1
 ExtentX=46
 ExtentY=-1
