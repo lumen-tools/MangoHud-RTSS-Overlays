@@ -11,9 +11,9 @@ LockUserSettings=1
 EmbeddedImage=
 PingAddr=
 [General]
-Sources=12
+Sources=21
 Tables=0
-Layers=22
+Layers=23
 [Source0]
 Name=CPUUsage
 Units=%
@@ -98,6 +98,75 @@ Name=HasBatLevel
 Units=
 Format=%.0f
 Formula=validate(BatLevel)
+Provider=HAL
+ID=Stub
+[Source12]
+Name=BatCapacity
+Units=Wh
+Format=%.1f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=8
+ReadingName=Remaining Capacity
+[Source13]
+Name=BatRate
+Units=W
+Format=%.1f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=5
+ReadingName=Charge Rate
+[Source14]
+Name=BatRateOther
+Units=W
+Format=%.1f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=8
+ReadingName=Charge Rate
+[Source15]
+Name=BatDraw
+Units=W
+Format=%.1f
+Formula=validate(BatRate) ? ((BatRate < 0) ? (0 - BatRate) : 0) : (validate(BatRateOther) ? ((BatRateOther < 0) ? (0 - BatRateOther) : 0) : 0)
+Provider=HAL
+ID=Stub
+[Source16]
+Name=BatDraining
+Units=
+Format=%.0f
+Formula=BatDraw > 0
+Provider=HAL
+ID=Stub
+[Source17]
+Name=HasBatTime
+Units=
+Format=%.0f
+Formula=BatDraining ? (validate(BatCapacity) ? (BatCapacity > 0) : 0) : 0
+Provider=HAL
+ID=Stub
+[Source18]
+Name=BatMinutes
+Units=min
+Format=%.0f
+Formula=HasBatTime ? min(floor(BatCapacity * 60 * swavg(BatDraining,60) / swavg(BatDraw,60)), 5999) : 0
+Provider=HAL
+ID=Stub
+[Source19]
+Name=BatTimeH
+Units=
+Format=%02d
+Formula=floor(BatMinutes / 60)
+Provider=HAL
+ID=Stub
+[Source20]
+Name=BatTimeM
+Units=
+Format=%02d
+Formula=BatMinutes - 60 * floor(BatMinutes / 60)
 Provider=HAL
 ID=Stub
 [Layer0]
@@ -327,3 +396,14 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
+[Layer22]
+Name=Battery time
+Text=%BatTimeH%:%BatTimeM%
+PositionX=2257
+PositionY=4
+ExtentX=126
+ExtentY=-1
+ExtentOrigin=5
+FixedAlignment=1
+TextColor=FFFFFF
+VisibilitySource=HasBatTime
