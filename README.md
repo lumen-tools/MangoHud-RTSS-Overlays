@@ -9,7 +9,7 @@ Overlays for [RivaTuner Statistics Server (RTSS)](https://www.guru3d.com/downloa
 | **Level 1** | Frame rate |
 | **Level 2** | Horizontal bar: frame rate, frame-time graph, CPU, GPU, RAM, VRAM, battery (percent and remaining time) |
 | **Level 2 + 1% Low** | Level 2 with the 1% low right after the frame rate. The CPU and GPU power are left out, so the bar keeps its width |
-| **Level 3** | Extended: GPU and CPU (usage, temperature, clock, power), VRAM, RAM, battery (percent and remaining time), frame rate, frame time with graph |
+| **Level 3** | Extended: GPU and CPU (usage, temperature, clock, power), VRAM, RAM, battery, frame rate, frame time with graph |
 | **Level 3 + 1% Low** | Level 3 with a line "1%" below the frame rate |
 
 Every overlay comes in eight sizes, one per screen height: 720p, 800p, 1080p, 1200p, 1440p, 1600p, 2160p and 2400p. Pick the file for your resolution: the overlay then has the same size on the screen as on a Steam Deck. The 1080p files match MangoHud's own size on Linux and SteamOS (24 px).
@@ -45,7 +45,7 @@ If you keep RTSS's frame limit in **async** mode instead of **front edge sync**,
 ## Notes
 
 - **Battery** values come from [HWiNFO](https://www.hwinfo.com/) (shared memory support turned on). Without HWiNFO, or on a desktop PC without a battery, the battery is simply not shown.
-- **Remaining time** (hours:minutes, next to the battery percent) appears only while the laptop runs on battery. It is the remaining capacity divided by the average power draw of the last 30 seconds. After unplugging, HWiNFO can take up to a minute to report the power draw.
+- **Remaining time** (Level 2, hours:minutes, next to the battery percent) appears only while the laptop runs on battery. It is the remaining capacity divided by the average power draw of the last 30 seconds. After unplugging, HWiNFO can take up to a minute to report the power draw.
 - Values your hardware does not report stay empty.
 - `tools/make_1pct_low.py` creates the "+ 1% Low" overlays from the Level 2 and 3 overlays: `python3 tools/make_1pct_low.py overlays overlays`.
 
