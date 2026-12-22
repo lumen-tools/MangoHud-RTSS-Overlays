@@ -45,7 +45,7 @@ If you keep RTSS's frame limit in **async** mode instead of **front edge sync**,
 ## Notes
 
 - **Battery** values come from [HWiNFO](https://www.hwinfo.com/) (shared memory support turned on). Without HWiNFO, or on a desktop PC without a battery, the battery is simply not shown.
-- **Remaining time** (hours:minutes, next to the battery percent, like on SteamOS) appears only while the laptop runs on battery. It is the remaining capacity divided by the average power draw of the last 30 seconds. After unplugging, HWiNFO can take up to a minute to report the power draw.
+- **Remaining time** (hours:minutes, next to the battery percent) appears only while the laptop runs on battery. It is the remaining capacity divided by the average power draw of the last 30 seconds. After unplugging, HWiNFO can take up to a minute to report the power draw.
 - Values your hardware does not report stay empty.
 - `tools/make_1pct_low.py` creates the "+ 1% Low" overlays from the Level 2 and 3 overlays: `python3 tools/make_1pct_low.py overlays overlays`.
 
