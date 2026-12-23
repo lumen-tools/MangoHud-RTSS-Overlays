@@ -26,6 +26,8 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 
 ## Install
 
+**Type:** overlay files for RTSS on Windows, not a program: there is no installer, you copy the files by hand. You need [RTSS](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/), so install it first. Without RTSS, use [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows), which comes with an installer.
+
 1. Download `MangoHud-RTSS-Overlays.zip` from [Releases](../../releases) and extract it.
 2. Install the font: right-click `font\Unispace Bd.otf` → **Install**.
 3. Copy the `.ovl` files from `overlays` to `Documents\RTSS Overlays` (create the folder if it does not exist).
@@ -41,6 +43,10 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 5. In RTSS, **Setup → Plugins**: turn on **OverlayEditor.dll**, then double-click it to open the Overlay editor.
 6. In the Overlay editor: **Layouts → Load**, choose the overlay for your level and resolution, then close the editor.
 7. Restart the game.
+
+**Update:** copy the new `.ovl` files over the old ones in `Documents\RTSS Overlays` and load your overlay again (step 6).
+
+**Uninstall:** load another layout in the Overlay editor, delete the `.ovl` files, and set RTSS back to its defaults (end of step 4). The font can be removed in Windows *Settings → Personalization → Fonts*.
 
 The 1% low comes from RTSS itself (the tag `<FR10L>`), no MSI Afterburner needed. It only appears while a game runs, not in the Overlay editor. RTSS's ring holds the last 1024 frames, MangoHud on SteamOS the last 10,000, so in RTSS the value reacts a little faster.
 
