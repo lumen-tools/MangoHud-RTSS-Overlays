@@ -2,6 +2,12 @@
 
 Overlays for [RivaTuner Statistics Server (RTSS)](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/) on Windows that look like the [MangoHud](https://github.com/flightlessmango/MangoHud) performance overlay of SteamOS and the Steam Deck: the same levels, layout, colors and font.
 
+<p align="center">
+  <img src="docs/images/preview.png" width="900" alt="Level 2 and Level 3, each without and with 1% low">
+  <br>
+  <sub>Preview drawn from the overlay files with example values, not a capture of RTSS. Top: Level 2 and Level 2 + 1% Low. Bottom: Level 3 and Level 3 + 1% Low.</sub>
+</p>
+
 ## What's included
 
 | Overlay | Shows |
