@@ -49,6 +49,8 @@ The sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top 
 1. Install Live Meter and leave it running in the tray.
 2. In its settings, switch on **Show in RTSS**.
 
+RTSS needs no extra settings for it: if one of these overlays shows in your game, the meter can too. Both only need RTSS's own defaults in its main window, **Show On-Screen Display** on and **Application detection level** on **Low** or higher.
+
 It also shows the device, and the output and channel routing of Virtual Surround Host, Skylight Horizon 360 or Sidebar. No layout has to be changed. [Sidebar](https://github.com/lumen-tools/Sidebar) has the same meter built in.
 
 ## Notes
