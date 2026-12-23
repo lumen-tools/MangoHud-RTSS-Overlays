@@ -42,6 +42,15 @@ In Level 3, the frame-time **min** and **max** above the graph come from the las
 
 If you keep RTSS's frame limit in **async** mode instead of **front edge sync**, the frame-time graph looks less flat with **frame presentation** than with **frame start**. That is expected: async pacing evens out the frame start, not the presentation.
 
+## Live Meter (optional)
+
+The sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top right, next to any of these overlays. RTSS cannot measure sound itself, so [Live Meter](https://github.com/lumen-tools/Live-Meter) (1.3.0 or newer) does it and draws the meter into RTSS's overlay:
+
+1. Install Live Meter and leave it running in the tray.
+2. In its settings, switch on **Show in RTSS**.
+
+It also shows the device, and the output and channel routing of Virtual Surround Host, Skylight Horizon 360 or Sidebar. No layout has to be changed. [Sidebar](https://github.com/lumen-tools/Sidebar) has the same meter built in.
+
 ## Notes
 
 - **Battery** values come from [HWiNFO](https://www.hwinfo.com/) (shared memory support turned on). Without HWiNFO, or on a desktop PC without a battery, the battery is simply not shown.
