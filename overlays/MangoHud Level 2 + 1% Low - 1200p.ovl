@@ -152,7 +152,7 @@ ID=Stub
 Name=BatMinutes
 Units=min
 Format=%.0f
-Formula=HasBatTime ? min(floor(BatCapacity * 60 * swavg(BatDraining,60) / swavg(BatDraw,60)), 5999) : 0
+Formula=HasBatTime ? min(floor(BatCapacity * 60 * swavg(BatDraining,25) / swavg(BatDraw,25)), 5999) : 0
 Provider=HAL
 ID=Stub
 [Source19]
