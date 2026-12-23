@@ -8,6 +8,12 @@ Overlays for [RivaTuner Statistics Server (RTSS)](https://www.guru3d.com/downloa
   <sub>Preview drawn from the overlay files with example values, not a capture of RTSS. Top: Level 2 and Level 2 + 1% Low. Bottom: Level 3 and Level 3 + 1% Low.</sub>
 </p>
 
+## Remaining battery time in the overlay: a rarity on Windows
+
+**See how long your battery will last while you play, as real hours and minutes: `2:30`, not a decimal number such as `2.5 h`.**
+SteamOS has this built in. On Windows there is hardly any known way to get it as an overlay in games, and it usually means setting up several programs by hand.
+Here it is part of the **Level 2** overlays, next to the battery percent, while the laptop or handheld runs on battery. The time is calculated as MangoHud does it on SteamOS, from the remaining capacity and the average power draw of the last 12.5 seconds, so it follows what the game really uses. It needs [HWiNFO](https://www.hwinfo.com/) for the battery values (see [Notes](#notes)).
+
 ## What's included
 
 | Overlay | Shows |
