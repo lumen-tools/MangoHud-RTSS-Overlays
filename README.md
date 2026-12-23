@@ -12,6 +12,13 @@ Overlays for [RivaTuner Statistics Server (RTSS)](https://www.guru3d.com/downloa
 | **Level 3** | Extended: GPU and CPU (usage, temperature, clock, power), VRAM, RAM, battery, frame rate, frame time with graph |
 | **Level 3 + 1% Low** | Level 3 with a line "1%" below the frame rate |
 
+Every overlay comes in two versions, each in its own folder:
+
+| Folder | What you get | Needs |
+|---|---|---|
+| `Without Live Meter` | The overlay alone | RTSS |
+| `With Live Meter` (files named `+ Live Meter`) | The overlay plus a sound level meter with eight channels at the top right | RTSS and the app [Live Meter](https://github.com/lumen-tools/Live-Meter), running in the background, see [With Live Meter](#with-live-meter) |
+
 Every overlay comes in eight sizes, one per screen height: 720p, 800p, 1080p, 1200p, 1440p, 1600p, 2160p and 2400p. Pick the file for your resolution: the overlay then has the same size on the screen as on a Steam Deck. The 1080p files match MangoHud's own size on Linux and SteamOS (24 px).
 
 ### Why 1% low?
@@ -22,7 +29,7 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 
 1. Download `MangoHud-RTSS-Overlays.zip` from [Releases](../../releases) and extract it.
 2. Install the font: right-click `font\Unispace Bd.otf` → **Install**.
-3. Copy the `.ovl` files from `overlays` to `Documents\RTSS Overlays` (create the folder if it does not exist).
+3. Copy the `.ovl` files you want from `overlays\Without Live Meter` or `overlays\With Live Meter` to `Documents\RTSS Overlays` (create the folder if it does not exist).
 4. In RTSS, open **Setup → General** and change six settings:
    - **Enable benchmark mode** (at the bottom, under *Compatibility properties*): turn it **on**. Without it the 1% low stays empty.
    - **Percentile buffer**: set it to **ring**. The 1% low then follows the last frames, like on SteamOS, instead of counting everything since the game started.
@@ -42,23 +49,25 @@ In Level 3, the frame-time **min** and **max** above the graph come from the las
 
 If you keep RTSS's frame limit in **async** mode instead of **front edge sync**, the frame-time graph looks less flat with **frame presentation** than with **frame start**. That is expected: async pacing evens out the frame start, not the presentation.
 
-## Live Meter (optional)
+## With Live Meter
 
-The sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top right, next to any of these overlays. RTSS cannot measure sound itself, so [Live Meter](https://github.com/lumen-tools/Live-Meter) (1.3.0 or newer) does it and draws the meter into RTSS's overlay:
+Only for the overlays from the folder `With Live Meter`. They show the sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top right. RTSS cannot measure sound itself, so the app Live Meter does it and draws the meter into RTSS's overlay:
 
-1. Install Live Meter and leave it running in the tray.
-2. In its settings, switch on **Show in RTSS**.
+1. **Install [Live Meter](https://github.com/lumen-tools/Live-Meter/releases)** 1.3.0 or newer.
+2. **Leave it running in the background** (in the tray). *Start with Windows* in its settings does that for you. Without it, the overlay works but the meter is missing.
+3. **Hide Live Meter's own overlay:** right-click its tray icon and untick **Show overlay**. The meter still appears in RTSS.
 
-RTSS needs no extra settings for it: if one of these overlays shows in your game, the meter can too. Both only need RTSS's own defaults in its main window, **Show On-Screen Display** on and **Application detection level** on **Low** or higher.
+RTSS needs no extra settings for it, only its own defaults in the main window: **Show On-Screen Display** on and **Application detection level** on **Low** or higher.
 
-It also shows the device, and the output and channel routing of Virtual Surround Host, Skylight Horizon 360 or Sidebar. No layout has to be changed. [Sidebar](https://github.com/lumen-tools/Sidebar) has the same meter built in.
+The meter also shows the device, and the output and channel routing of Virtual Surround Host, Skylight Horizon 360 or Sidebar. [Sidebar](https://github.com/lumen-tools/Sidebar) has the same meter built in and does not need the app.
 
 ## Notes
 
 - **Battery** values come from [HWiNFO](https://www.hwinfo.com/) (shared memory support turned on). Without HWiNFO, or on a desktop PC without a battery, the battery is simply not shown.
 - **Remaining time** (Level 2, hours:minutes, next to the battery percent) appears only while the laptop runs on battery. It is the remaining capacity divided by the average power draw of the last 30 seconds. After unplugging, HWiNFO can take up to a minute to report the power draw.
 - Values your hardware does not report stay empty.
-- `tools/make_1pct_low.py` creates the "+ 1% Low" overlays from the Level 2 and 3 overlays: `python3 tools/make_1pct_low.py overlays overlays`.
+- `tools/make_1pct_low.py` creates the "+ 1% Low" overlays from the Level 2 and 3 overlays: `python3 tools/make_1pct_low.py "overlays/Without Live Meter" "overlays/Without Live Meter"`.
+- `tools/make_live_meter.py` creates the "+ Live Meter" overlays from the ones without: `python3 tools/make_live_meter.py "overlays/Without Live Meter" "overlays/With Live Meter"`.
 
 ## Related
 
