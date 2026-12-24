@@ -38,11 +38,30 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The tray program for the "(Generated frames)" overlays. Its frame counting is LT MangoHud Windows', at a fixed commit.
+      - name: Build RTSS Generated Frames
+        if: steps.version.outputs.exists == 'false'
+        env:
+          LTMH_COMMIT: 8b5da5e37e874d4597ad22a0d74717f2236a74ba
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q mingw-w64
+          git init -q ltmh
+          git -C ltmh remote add origin https://github.com/lumen-tools/LT-MangoHud-Windows
+          git -C ltmh fetch -q --depth 1 origin "$LTMH_COMMIT"
+          git -C ltmh checkout -q FETCH_HEAD
+          tools/generated-frames/build.sh ltmh "${{ steps.version.outputs.version }}" "build/RTSS Generated Frames"
+          cp ltmh/fork/src/app/presentmon/LICENSE.txt "build/RTSS Generated Frames/PresentMon license.txt"
+          # The overlays in the repository are the ones the script makes.
+          python3 tools/make_generated_frames.py overlays build/check
+          diff -r build/check "overlays/Generated frames"
+
       - name: Build the ZIP
         if: steps.version.outputs.exists == 'false'
         run: |
           mkdir -p build/MangoHud-RTSS-Overlays release
           cp -r README.md LICENSE font overlays build/MangoHud-RTSS-Overlays/
+          cp -r "build/RTSS Generated Frames" build/MangoHud-RTSS-Overlays/
           cd build && zip -r -X ../release/MangoHud-RTSS-Overlays.zip MangoHud-RTSS-Overlays
 
       - name: Create the draft release

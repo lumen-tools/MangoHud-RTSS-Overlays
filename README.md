@@ -32,7 +32,7 @@ The 1% low is the frame rate of the slowest 1% of frames. It shows how low the f
 
 ## Install
 
-**Type:** overlay files for RTSS on Windows, not a program: there is no installer, you copy the files by hand. You need [RTSS](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/), so install it first. Without RTSS, use [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows), which comes with an installer.
+**Type:** overlay files for RTSS on Windows: there is no installer, you copy the files by hand. Only for generated frames there is a small program too (see [Generated frames](#generated-frames-lossless-scaling-smooth-motion-afmf)). You need [RTSS](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/), so install it first. Without RTSS, use [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows), which comes with an installer.
 
 1. Download `MangoHud-RTSS-Overlays.zip` from [Releases](../../releases) and extract it.
 2. Install the font: right-click `font\Unispace Bd.otf` → **Install**.
@@ -60,6 +60,21 @@ In Level 3, the frame-time **min** and **max** above the graph come from the las
 
 If you keep RTSS's frame limit in **async** mode instead of **front edge sync**, the frame-time graph looks less flat with **frame presentation** than with **frame start**. That is expected: async pacing evens out the frame start, not the presentation.
 
+## Generated frames (Lossless Scaling, Smooth Motion, AFMF)
+
+RTSS counts the frames a game draws itself. Generated frames are added later, so RTSS shows 40 FPS while 120 reach the screen. The overlays with **(Generated frames)** in their name show the frames on the screen instead: frame rate, frame-time graph and 1% low. They come for every level and size.
+
+1. Take the folder `RTSS Generated Frames` out of the ZIP to a place where it can stay, for example `Documents`, and start `RTSSGeneratedFrames.exe`. Windows asks for administrator rights, as it reports the frames of other programs only to administrators. The program is not signed, so Windows may warn about an unknown publisher.
+2. It runs in the tray. Right-click its icon and tick **Start with Windows** if you want it always there.
+3. In the Overlay editor, load the overlay from `overlays\Generated frames` for your level and resolution, as in the install steps above.
+
+- **Lossless Scaling:** while it scales a game, its frames are counted, otherwise the game's. The change happens by itself.
+- **NVIDIA Smooth Motion and AMD AFMF:** counted if the graphics driver reports the generated frames to Windows. This has not been tested yet.
+- **Without the program** these overlays show RTSS's own values, or those of the PresentMon program that comes with RTSS. Lossless Scaling's frames are then missing.
+- The overlay is drawn into the game, so Lossless Scaling scales it and generates frames of it as well. Text and graph can look a little less steady than in [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows), which draws above the finished picture.
+- The program injects nothing into games and changes no RTSS setting. To remove it, untick **Start with Windows**, exit it from the tray and delete the folder.
+- [Sidebar](https://github.com/lumen-tools/Sidebar) has this built in (*Show generated frames*) and closes the program while it runs.
+
 ## Live Meter (optional)
 
 The sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top right, next to any of these overlays. RTSS cannot measure sound itself, so [Live Meter](https://github.com/lumen-tools/Live-Meter) (1.3.1 or newer) does it and draws the meter into RTSS's overlay:
@@ -77,6 +92,7 @@ It also shows the device, and the output and channel routing of Virtual Surround
 - **Battery** values come from [HWiNFO](https://www.hwinfo.com/) (shared memory support turned on). Without HWiNFO, or on a desktop PC without a battery, the battery is simply not shown.
 - **Remaining time** (Level 2, hours:minutes, next to the battery percent) appears only while the laptop runs on battery. It is the remaining capacity divided by the average of the last 25 readings of the power draw (12.5 seconds), as MangoHud calculates it on SteamOS. After unplugging, HWiNFO can take up to a minute to report the power draw.
 - Values your hardware does not report stay empty.
+- `tools/make_generated_frames.py` creates the "(Generated frames)" overlays: `python3 tools/make_generated_frames.py overlays "overlays/Generated frames"`. The tray program's source is in `tools/generated-frames`.
 - `tools/make_1pct_low.py` creates the "+ 1% Low" overlays from the Level 2 and 3 overlays: `python3 tools/make_1pct_low.py overlays overlays`.
 
 ## Related
@@ -88,10 +104,11 @@ It also shows the device, and the output and channel routing of Virtual Surround
 
 - [MangoHud](https://github.com/flightlessmango/MangoHud) by flightlessmango and contributors: layout, colors and levels of the original overlay.
 - [Unispace](https://typodermicfonts.com/public-domain/) by Ray Larabie (Typodermic Fonts), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See `font/Unispace license (CC0).html`.
+- [PresentMon](https://github.com/GameTechDev/PresentMon) by Intel (MIT): the frame counting in RTSS Generated Frames, taken from [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows).
 - [RivaTuner Statistics Server](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/) by Unwinder.
 
 ## License
 
-The overlays and the script: MIT, see [LICENSE](LICENSE). The font: CC0 1.0 (public domain).
+The overlays, the scripts and RTSS Generated Frames: MIT, see [LICENSE](LICENSE). The font: CC0 1.0 (public domain).
 
 This project is not affiliated with MangoHud, Valve, Guru3D, RivaTuner or Typodermic Fonts.
