@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <cstring>
 #include <vector>
+#include "rtss_graph.h"
 
 struct rtss_frame_feed {
     struct frame {                       // PMDP_FRAME_DATA
@@ -41,7 +42,7 @@ struct rtss_frame_feed {
     HWND wnd = nullptr;
     DWORD pid = 0;
     ULONGLONG last = 0;                  // when the last frame came (ms)
-    int64_t stamp = 0;                   // QPC of the newest frame
+    rtss_graph graph;                    // the frame-time graph is ours, see there
     double window_ns = 0; uint32_t window_frames = 0; double fps = 0; bool fps_final = false;
 
     // On the thread that calls it (it needs a message loop). False: another program feeds the editor, try again later.
@@ -73,13 +74,15 @@ struct rtss_frame_feed {
         mem->signature = 0xDEAD;
         UnmapViewOfFile(mem);
         CloseHandle(map);
+        graph.close();
         *this = rtss_frame_feed{};
     }
 
     void reset()
     {
         mem->count = 0; mem->pos = 0;
-        stamp = 0; window_ns = 0; window_frames = 0; fps = 0; fps_final = false;
+        graph.clear();
+        window_ns = 0; window_frames = 0; fps = 0; fps_final = false;
     }
 
     // Frame times (ns) of a program since the last call. True if it is another program than before.
@@ -93,18 +96,10 @@ struct rtss_frame_feed {
             return other;
         }
         last = now;
-        LARGE_INTEGER qpc, freq;
+        LARGE_INTEGER qpc;
         QueryPerformanceCounter(&qpc);
-        QueryPerformanceFrequency(&freq);
-        // The frames come in small batches at uneven moments. Their own times are exact, so they are added up; only the
-        // first one (or one after a gap) is placed by the clock. The graph then moves evenly.
-        const double tick = freq.QuadPart / 1e9;
-        double sum = 0;
-        for (uint64_t t : ns) sum += (double)t;
-        const int64_t start = qpc.QuadPart - (int64_t)(sum * tick);
-        if (!stamp || stamp > start + freq.QuadPart / 20 || stamp < start - freq.QuadPart / 10) stamp = start;
+        graph.pacer.add(rtss_graph::clock_ns(), ns);
         for (uint64_t t : ns) {
-            stamp += (int64_t)((double)t * tick);
             // As MangoHud: frames divided by their time, every 500 ms.
             window_ns += (double)t;
             window_frames++;
@@ -120,7 +115,7 @@ struct rtss_frame_feed {
             f.between_presents_ms = f.between_display_change_ms = (double)t / 1e6;
             f.until_displayed_ms = 1;    // 0 would mean "never shown"
             f.gpu_active_ms = fps;
-            f.qpc = (uint64_t)stamp;
+            f.qpc = (uint64_t)qpc.QuadPart;
             mem->pos = (mem->pos + 1) & (FRAMES - 1);
             mem->count++;
         }

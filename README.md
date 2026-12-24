@@ -70,7 +70,7 @@ RTSS counts the frames a game draws itself. Generated frames are added later, so
 
 - **Lossless Scaling:** while it scales a game, its frames are counted, otherwise the game's. The change happens by itself.
 - **NVIDIA Smooth Motion and AMD AFMF:** counted if the graphics driver reports the generated frames to Windows. This has not been tested yet.
-- **Without the program** these overlays show RTSS's own values, or those of the PresentMon program that comes with RTSS. Lossless Scaling's frames are then missing.
+- **Without the program** these overlays show RTSS's own values, or those of the PresentMon program that comes with RTSS. Lossless Scaling's frames are then missing, and the graph shows the game's own frames.
 - The overlay is drawn into the game, so Lossless Scaling scales it and generates frames of it as well. Text and graph can look a little less steady than in [LT MangoHud Windows](https://github.com/lumen-tools/LT-MangoHud-Windows), which draws above the finished picture.
 - The program injects nothing into games and changes no RTSS setting. To remove it, untick **Start with Windows**, exit it from the tray and delete the folder.
 - [Sidebar](https://github.com/lumen-tools/Sidebar) has this built in (*Show generated frames*) and closes the program while it runs.

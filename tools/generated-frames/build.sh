@@ -19,5 +19,5 @@ $CXX "${FLAGS[@]}" -Wall -Wno-missing-field-initializers -c main.cpp -o "$OBJ/ma
 for p in $(jobs -p); do wait "$p"; done
 x86_64-w64-mingw32-windres -DAPP_VERSION="\\\"$VERSION\\\"" -DAPP_VERSION_NUM="${VERSION//./,},0" app.rc "$OBJ/res.o"
 $CXX -municode -mwindows -static -s -o "$OUT/RTSSGeneratedFrames.exe" "$OBJ"/*.o \
-  -ltdh -ladvapi32 -lshell32 -lole32 -luuid -luser32 -lgdi32 -ldxgi -ld3d11 -lsynchronization
+  -ltdh -ladvapi32 -lshell32 -lole32 -luuid -luser32 -lgdi32 -ldxgi -ld3d11 -lsynchronization -lwinmm
 ls -la "$OUT/RTSSGeneratedFrames.exe"

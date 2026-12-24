@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <shlobj.h>
+#include <mmsystem.h>
 #include <atomic>
 #include <cstdarg>
 #include <cstdio>
@@ -150,7 +151,8 @@ static void count_frames()
     rtss_frame_feed feed;
     bool etw = false, etw_failed = false, waited = false;
     DWORD game = 0, lossless = 0;
-    ULONGLONG checked = 0, told = 0;
+    ULONGLONG checked = 0, told = 0, drained = 0;
+    timeBeginPeriod(1);                                            // for the graph, see rtss_graph.h
     while (!g_quit) {
         // RTSS ends its own program with WM_QUIT when it closes, and finds our window instead: not meant for us.
         while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
@@ -191,8 +193,12 @@ static void count_frames()
         if (!feed.mem) { Sleep(100); continue; }
 
         const DWORD from = lossless ? lossless : game;
-        if (feed.push(from, from ? lt_etw::drain(from) : std::vector<uint64_t>()) && from)
-            log_line(L"counting %ls (pid %lu)", process_name(from).c_str(), (unsigned long)from);
+        if (now - drained >= 10 || from != feed.pid) {
+            drained = now;
+            if (feed.push(from, from ? lt_etw::drain(from) : std::vector<uint64_t>()) && from)
+                log_line(L"counting %ls (pid %lu)", process_name(from).c_str(), (unsigned long)from);
+        }
+        feed.graph.run(game);
         if (now - told >= 1000) {
             told = now;
             if (feed.mem->count && feed.fps_final) {
@@ -201,8 +207,9 @@ static void count_frames()
                 set_status(b);
             } else set_status(L"No game");
         }
-        Sleep(15);
+        Sleep(feed.graph.slot && game ? 2 : 15);
     }
+    timeEndPeriod(1);
     feed.close();
     if (etw) lt_etw::stop();
     if (instead) CloseHandle(instead);

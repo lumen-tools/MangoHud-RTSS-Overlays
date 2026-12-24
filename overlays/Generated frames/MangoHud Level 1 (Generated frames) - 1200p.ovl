@@ -5,14 +5,14 @@ FontHeight=-22
 FontWeight=700
 ZoomRatio=1
 [Settings]
-EnvVars=PM_RefreshPeriod=16;PM_DisplayDelay=100
+EnvVars=PM_RefreshPeriod=100
 Name=MangoHud Level 1 (1200p) (Generated frames)
 RefreshPeriod=500
 LockUserSettings=1
 EmbeddedImage=
 PingAddr=
 [General]
-Sources=14
+Sources=15
 Tables=0
 Layers=5
 [Source0]
@@ -23,90 +23,97 @@ Formula=validate(x)
 Provider=PresentMon
 ID=FramerateDisplayed
 [Source1]
-Name=PMOwn
+Name=PMMode
 Units=
 Format=%.0f
 Formula=
 Provider=PresentMon
 ID=PresentMode
 [Source2]
+Name=PMOwn
+Units=
+Format=%.0f
+Formula=PMReady ? (validate(PMMode) ? (PMMode >= 99.5) : 0) : 0
+Provider=HAL
+ID=Stub
+[Source3]
 Name=PMRate
 Units=FPS
 Format=%.0f
 Formula=
 Provider=PresentMon
 ID=msGpuActive
-[Source3]
+[Source4]
 Name=PMDisplayed
 Units=FPS
 Format=%.0f
 Formula=
 Provider=PresentMon
 ID=FramerateDisplayed
-[Source4]
+[Source5]
 Name=PMFrametime
 Units=ms
 Format=%.1f
 Formula=
 Provider=PresentMon
 ID=msBetweenDisplayChange
-[Source5]
+[Source6]
 Name=PMFrametimeMin
 Units=ms
 Format=%.1f
 Formula=(x > 0) ? x : 1000
 Provider=PresentMon
 ID=msBetweenDisplayChange
-[Source6]
+[Source7]
 Name=PMFps
 Units=FPS
 Format=%.0f
-Formula=(PMOwn >= 99.5) ? PMRate : PMDisplayed
+Formula=PMOwn ? PMRate : PMDisplayed
 Provider=HAL
 ID=Stub
-[Source7]
+[Source8]
 Name=PMLow
 Units=FPS
 Format=%.0f
 Formula=PMReady ? (1000 / percentile(PMFrametime,99)) : 0
 Provider=HAL
 ID=Stub
-[Source8]
+[Source9]
 Name=ShownFps
 Units=FPS
 Format=%.0f
 Formula=PMReady ? PMFps : "Framerate"
 Provider=HAL
 ID=Stub
-[Source9]
+[Source10]
 Name=Digits
 Units=
 Format=%.0f
 Formula=validate(ShownFps) ? ((ShownFps < 9.5) ? 1 : ((ShownFps < 99.5) ? 2 : ((ShownFps < 999.5) ? 3 : 4))) : 1
 Provider=HAL
 ID=Stub
-[Source10]
+[Source11]
 Name=Digits1
 Units=
 Format=%.0f
 Formula=Digits == 1
 Provider=HAL
 ID=Stub
-[Source11]
+[Source12]
 Name=Digits2
 Units=
 Format=%.0f
 Formula=Digits == 2
 Provider=HAL
 ID=Stub
-[Source12]
+[Source13]
 Name=Digits3
 Units=
 Format=%.0f
 Formula=Digits == 3
 Provider=HAL
 ID=Stub
-[Source13]
+[Source14]
 Name=Digits4
 Units=
 Format=%.0f
@@ -167,4 +174,3 @@ ExtentY=-1
 ExtentOrigin=3
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500

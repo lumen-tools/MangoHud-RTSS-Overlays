@@ -5,14 +5,14 @@ FontHeight=-22
 FontWeight=700
 ZoomRatio=1
 [Settings]
-EnvVars=PM_RefreshPeriod=16;PM_DisplayDelay=100
+EnvVars=PM_RefreshPeriod=100
 Name=MangoHud Level 2 + 1% Low (1200p) (Generated frames)
 RefreshPeriod=500
 LockUserSettings=1
 EmbeddedImage=
 PingAddr=
 [General]
-Sources=30
+Sources=31
 Tables=0
 Layers=24
 [Source0]
@@ -23,132 +23,139 @@ Formula=validate(x)
 Provider=PresentMon
 ID=FramerateDisplayed
 [Source1]
-Name=PMOwn
+Name=PMMode
 Units=
 Format=%.0f
 Formula=
 Provider=PresentMon
 ID=PresentMode
 [Source2]
+Name=PMOwn
+Units=
+Format=%.0f
+Formula=PMReady ? (validate(PMMode) ? (PMMode >= 99.5) : 0) : 0
+Provider=HAL
+ID=Stub
+[Source3]
 Name=PMRate
 Units=FPS
 Format=%.0f
 Formula=
 Provider=PresentMon
 ID=msGpuActive
-[Source3]
+[Source4]
 Name=PMDisplayed
 Units=FPS
 Format=%.0f
 Formula=
 Provider=PresentMon
 ID=FramerateDisplayed
-[Source4]
+[Source5]
 Name=PMFrametime
 Units=ms
 Format=%.1f
 Formula=
 Provider=PresentMon
 ID=msBetweenDisplayChange
-[Source5]
+[Source6]
 Name=PMFrametimeMin
 Units=ms
 Format=%.1f
 Formula=(x > 0) ? x : 1000
 Provider=PresentMon
 ID=msBetweenDisplayChange
-[Source6]
+[Source7]
 Name=PMFps
 Units=FPS
 Format=%.0f
-Formula=(PMOwn >= 99.5) ? PMRate : PMDisplayed
+Formula=PMOwn ? PMRate : PMDisplayed
 Provider=HAL
 ID=Stub
-[Source7]
+[Source8]
 Name=PMLow
 Units=FPS
 Format=%.0f
 Formula=PMReady ? (1000 / percentile(PMFrametime,99)) : 0
 Provider=HAL
 ID=Stub
-[Source8]
+[Source9]
 Name=ShownFps
 Units=FPS
 Format=%.0f
 Formula=PMReady ? PMFps : "Framerate"
 Provider=HAL
 ID=Stub
-[Source9]
+[Source10]
 Name=CPUUsage
 Units=%
 Format=%.0f
 Formula=
 Provider=HAL
 ID=CPU usage
-[Source10]
+[Source11]
 Name=CPUPower
 Units=W
 Format=%.1f
 Formula=
 Provider=HAL
 ID=CPU power
-[Source11]
+[Source12]
 Name=CPUPower0
 Units=W
 Format=%.0f
 Formula=
 Provider=HAL
 ID=CPU power
-[Source12]
+[Source13]
 Name=GPUUsage
 Units=%
 Format=%.0f
 Formula=
 Provider=HAL
 ID=GPU1 usage
-[Source13]
+[Source14]
 Name=GPUPower
 Units=W
 Format=%.1f
 Formula=
 Provider=HAL
 ID=GPU1 power
-[Source14]
+[Source15]
 Name=GPUPower0
 Units=W
 Format=%.0f
 Formula=
 Provider=HAL
 ID=GPU1 power
-[Source15]
+[Source16]
 Name=CPUBig
 Units=
 Format=%.0f
 Formula=validate(CPUPower) ? (CPUPower >= 99.95) : 0
 Provider=HAL
 ID=Stub
-[Source16]
+[Source17]
 Name=GPUBig
 Units=
 Format=%.0f
 Formula=validate(GPUPower) ? (GPUPower >= 99.95) : 0
 Provider=HAL
 ID=Stub
-[Source17]
+[Source18]
 Name=RAM
 Units=GiB
 Format=%.1f
 Formula=x/1024
 Provider=HAL
 ID=RAM usage
-[Source18]
+[Source19]
 Name=VRAM
 Units=GiB
 Format=%.1f
 Formula=x/1024
 Provider=HAL
 ID=GPU1 memory usage
-[Source19]
+[Source20]
 Name=BatLevel
 Units=%
 Format=%.0f
@@ -157,14 +164,14 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=8
 ReadingName=Charge Level
-[Source20]
+[Source21]
 Name=HasBatLevel
 Units=
 Format=%.0f
 Formula=validate(BatLevel)
 Provider=HAL
 ID=Stub
-[Source21]
+[Source22]
 Name=BatCapacity
 Units=Wh
 Format=%.1f
@@ -173,7 +180,7 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=8
 ReadingName=Remaining Capacity
-[Source22]
+[Source23]
 Name=BatRate
 Units=W
 Format=%.1f
@@ -182,7 +189,7 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=5
 ReadingName=Charge Rate
-[Source23]
+[Source24]
 Name=BatRateOther
 Units=W
 Format=%.1f
@@ -191,42 +198,42 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=8
 ReadingName=Charge Rate
-[Source24]
+[Source25]
 Name=BatDraw
 Units=W
 Format=%.1f
 Formula=validate(BatRate) ? ((BatRate < 0) ? (0 - BatRate) : 0) : (validate(BatRateOther) ? ((BatRateOther < 0) ? (0 - BatRateOther) : 0) : 0)
 Provider=HAL
 ID=Stub
-[Source25]
+[Source26]
 Name=BatDraining
 Units=
 Format=%.0f
 Formula=BatDraw > 0
 Provider=HAL
 ID=Stub
-[Source26]
+[Source27]
 Name=HasBatTime
 Units=
 Format=%.0f
 Formula=BatDraining ? (validate(BatCapacity) ? (BatCapacity > 0) : 0) : 0
 Provider=HAL
 ID=Stub
-[Source27]
+[Source28]
 Name=BatMinutes
 Units=min
 Format=%.0f
 Formula=HasBatTime ? min(floor(BatCapacity * 60 * swavg(BatDraining,25) / swavg(BatDraw,25)), 5999) : 0
 Provider=HAL
 ID=Stub
-[Source28]
+[Source29]
 Name=BatTimeH
 Units=
 Format=%02d
 Formula=floor(BatMinutes / 60)
 Provider=HAL
 ID=Stub
-[Source29]
+[Source30]
 Name=BatTimeM
 Units=
 Format=%02d
@@ -263,7 +270,6 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500
 [Layer3]
 Name=|
 Text=|
@@ -285,7 +291,6 @@ ExtentY=-1
 ExtentOrigin=3
 FixedAlignment=1
 TextColor=EB5B5B
-RefreshPeriod=500
 [Layer5]
 Name=1% low
 Text=<S0=55><IF PMReady>%PMLow%<ELSE><FR10L><IF><S0>FPS<S>
@@ -296,7 +301,6 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500
 [Layer6]
 Name=|
 Text=|
@@ -310,7 +314,7 @@ Size=73
 TextColor=FFAD64C1
 [Layer7]
 Name=Frametime graph
-Text=<IF PMReady><G=PMFrametime,0,0,1,0,50,0><ELSE><G=Frametime,0,0,1,0,50,0><IF>
+Text=<IF PMOwn><OBJ=20000><ELSE><G=Frametime,0,0,1,0,50,0><IF>
 PositionX=282
 PositionY=2
 ExtentX=171
@@ -349,7 +353,6 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500
 [Layer11]
 Name=|
 Text=|
@@ -381,7 +384,6 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500
 [Layer14]
 Name=|
 Text=|
@@ -456,7 +458,6 @@ ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
 VisibilitySource=HasBatLevel
-RefreshPeriod=500
 [Layer21]
 Name=RAM
 Text=<S0=55>%RAM%<S0>GiB<S>
@@ -467,7 +468,6 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500
 [Layer22]
 Name=VRAM
 Text=<S0=55>%VRAM%<S0>GiB<S>
@@ -478,7 +478,6 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
-RefreshPeriod=500
 [Layer23]
 Name=Battery time
 Text=%BatTimeH%:%BatTimeM%
@@ -490,4 +489,3 @@ ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
 VisibilitySource=HasBatTime
-RefreshPeriod=500
