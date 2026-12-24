@@ -85,6 +85,9 @@ struct rtss_frame_feed {
         window_ns = 0; window_frames = 0; fps = 0; fps_final = false;
     }
 
+    // The 1% low over again: the editor calculates it anew from the frames in here each time. The graph goes on.
+    void start_over() { mem->count = 0; mem->pos = 0; }
+
     // Frame times (ns) of a program since the last call. True if it is another program than before.
     bool push(DWORD from, const std::vector<uint64_t>& ns)
     {
