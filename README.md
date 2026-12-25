@@ -77,7 +77,7 @@ RTSS counts the frames a game draws itself. Generated frames are added later, so
 
 ## Live Meter (optional)
 
-The sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top right, next to any of these overlays. RTSS cannot measure sound itself, so [Live Meter](https://github.com/lumen-tools/Live-Meter) (1.3.1 or newer) does it and draws the meter into RTSS's overlay:
+The sound level of eight channels (L, R, C, Lfe, Lss, Rss, Lrs, Rrs) at the top right, next to any of these overlays. RTSS cannot measure sound itself, so [Live Meter](https://github.com/lumen-tools/Live-Meter) (**1.3.3 or newer**; with an older one the meter jumps from side to side next to these overlays) does it and draws the meter into RTSS's overlay:
 
 1. Install Live Meter and leave it running in the tray.
 2. In its settings, switch on **Show in RTSS**.
