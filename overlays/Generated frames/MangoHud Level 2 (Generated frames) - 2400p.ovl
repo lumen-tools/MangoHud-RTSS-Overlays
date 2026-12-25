@@ -209,7 +209,7 @@ ID=Stub
 Name=BatDraining
 Units=
 Format=%.0f
-Formula=BatDraw > 0
+Formula=BatDraw >= 1
 Provider=HAL
 ID=Stub
 [Source27]
