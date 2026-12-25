@@ -11,9 +11,9 @@ LockUserSettings=1
 EmbeddedImage=
 PingAddr=
 [General]
-Sources=20
+Sources=24
 Tables=0
-Layers=24
+Layers=30
 [Source0]
 Name=CPUUsage
 Units=%
@@ -154,6 +154,38 @@ Name=FtMin
 Units=ms
 Format=%.1f
 Formula=swmin("Frametime",200)
+Provider=HAL
+ID=Stub
+[Source20]
+Name=BatRate
+Units=W
+Format=%.1f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=5
+ReadingName=Charge Rate
+[Source21]
+Name=BatRateOther
+Units=W
+Format=%.1f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=8
+ReadingName=Charge Rate
+[Source22]
+Name=BatDraw
+Units=W
+Format=%.1f
+Formula=validate(BatRate) ? ((BatRate < 0) ? (0 - BatRate) : 0) : (validate(BatRateOther) ? ((BatRateOther < 0) ? (0 - BatRateOther) : 0) : 0)
+Provider=HAL
+ID=Stub
+[Source23]
+Name=PluggedIn
+Units=
+Format=%.0f
+Formula=HasBatLevel ? (BatDraw < 1) : 0
 Provider=HAL
 ID=Stub
 [Layer0]
@@ -399,3 +431,75 @@ ExtentY=-1
 ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
+[Layer24]
+Name=Plug 1
+Text=
+PositionX=350
+PositionY=180
+ExtentX=2
+ExtentY=7
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer25]
+Name=Plug 2
+Text=
+PositionX=360
+PositionY=180
+ExtentX=2
+ExtentY=7
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer26]
+Name=Plug 3
+Text=
+PositionX=347
+PositionY=187
+ExtentX=18
+ExtentY=2
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer27]
+Name=Plug 4
+Text=
+PositionX=348
+PositionY=189
+ExtentX=16
+ExtentY=5
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer28]
+Name=Plug 5
+Text=
+PositionX=350
+PositionY=194
+ExtentX=12
+ExtentY=2
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer29]
+Name=Plug 6
+Text=
+PositionX=355
+PositionY=196
+ExtentX=2
+ExtentY=4
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn

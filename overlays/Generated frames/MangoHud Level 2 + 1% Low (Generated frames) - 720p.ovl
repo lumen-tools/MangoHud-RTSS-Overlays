@@ -12,9 +12,9 @@ LockUserSettings=1
 EmbeddedImage=
 PingAddr=
 [General]
-Sources=31
+Sources=32
 Tables=0
-Layers=24
+Layers=30
 [Source0]
 Name=PMReady
 Units=
@@ -238,6 +238,13 @@ Name=BatTimeM
 Units=
 Format=%02d
 Formula=BatMinutes - 60 * floor(BatMinutes / 60)
+Provider=HAL
+ID=Stub
+[Source31]
+Name=PluggedIn
+Units=
+Format=%.0f
+Formula=HasBatLevel ? (BatDraw < 1) : 0
 Provider=HAL
 ID=Stub
 [Layer0]
@@ -489,3 +496,75 @@ ExtentOrigin=5
 FixedAlignment=1
 TextColor=FFFFFF
 VisibilitySource=HasBatTime
+[Layer24]
+Name=Plug 1
+Text=
+PositionX=774
+PositionY=3
+ExtentX=1
+ExtentY=3
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer25]
+Name=Plug 2
+Text=
+PositionX=778
+PositionY=3
+ExtentX=1
+ExtentY=3
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer26]
+Name=Plug 3
+Text=
+PositionX=772
+PositionY=6
+ExtentX=9
+ExtentY=1
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer27]
+Name=Plug 4
+Text=
+PositionX=773
+PositionY=7
+ExtentX=7
+ExtentY=2
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer28]
+Name=Plug 5
+Text=
+PositionX=774
+PositionY=9
+ExtentX=5
+ExtentY=2
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
+[Layer29]
+Name=Plug 6
+Text=
+PositionX=776
+PositionY=11
+ExtentX=1
+ExtentY=2
+ExtentOrigin=0
+FixedAlignment=1
+Size=5
+BgndColor=FFFFFF
+VisibilitySource=PluggedIn
