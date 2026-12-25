@@ -154,7 +154,7 @@ def change(secs, level):
         draw = lambda n: f"(({n} < 0) ? (0 - {n}) : 0)"
         new += [source("BatRate", kind="5"), source("BatRateOther", kind="8"),
                 source("BatDraw", f"validate(BatRate) ? {draw('BatRate')} : (validate(BatRateOther) ? {draw('BatRateOther')} : 0)")]
-    new.append(source("PluggedIn", "HasBatLevel ? (BatDraw < 1) : 0"))
+    new.append(source("PluggedIn", "HasBatLevel ? (BatDraw < 4) : 0"))
     last = max(i for i, s in enumerate(secs) if s[0].startswith("[Source"))
     secs[last + 1:last + 1] = new
 

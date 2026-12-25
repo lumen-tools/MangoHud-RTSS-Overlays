@@ -256,7 +256,7 @@ ID=Stub
 Name=PluggedIn
 Units=
 Format=%.0f
-Formula=HasBatLevel ? (BatDraw < 1) : 0
+Formula=HasBatLevel ? (BatDraw < 4) : 0
 Provider=HAL
 ID=Stub
 [Layer0]

@@ -90,8 +90,8 @@ It also shows the device, and the output and channel routing of Virtual Surround
 ## Notes
 
 - **Battery** values come from [HWiNFO](https://www.hwinfo.com/) (shared memory support turned on). Without HWiNFO, or on a desktop PC without a battery, the battery is simply not shown.
-- **Remaining time** (Level 2, hours:minutes, next to the battery percent) appears only while the laptop runs on battery (a draw of 1 W or more: plugged in and full, a battery still reports a few hundredths of a watt). It is the remaining capacity divided by the average of the last 25 readings of the power draw (12.5 seconds), as MangoHud calculates it on SteamOS. After unplugging, HWiNFO can take up to a minute to report the power draw.
-- **Plug** (Levels 2 and 3, next to the battery percent): the device is plugged in, as in MangoHud. It is shown while the battery reports no draw of 1 W or more.
+- **Remaining time** (Level 2, hours:minutes, next to the battery percent) appears only while the laptop runs on battery (a draw of 4 W or more: plugged in, a battery can still give a few watts for a moment). It is the remaining capacity divided by the average of the last 25 readings of the power draw (12.5 seconds), as MangoHud calculates it on SteamOS. After unplugging, HWiNFO can take up to a minute to report the power draw.
+- **Plug** (Levels 2 and 3, next to the battery percent): the device is plugged in, as in MangoHud. It is shown while the battery reports no draw of 4 W or more. RTSS cannot ask Windows about the charger, so with a charger too weak for the load the remaining time can still appear; [Sidebar](https://github.com/lumen-tools/Sidebar) asks Windows.
 - Values your hardware does not report stay empty.
 - `tools/make_generated_frames.py` creates the "(Generated frames)" overlays: `python3 tools/make_generated_frames.py overlays "overlays/Generated frames"`. The tray program's source is in `tools/generated-frames`.
 - `tools/make_1pct_low.py` creates the "+ 1% Low" overlays from the Level 2 and 3 overlays: `python3 tools/make_1pct_low.py overlays overlays`.
